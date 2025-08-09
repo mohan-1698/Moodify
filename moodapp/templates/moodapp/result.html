@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Playlist Result</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="{% static 'moodapp/css/style.css' %}" />
+</head>
+<body>
+  <div class="background-notes" id="notes-bg"></div>
+
+  <div class="container">
+    <h1>Your Mood: {{ mood|title }}</h1>
+
+    {% if image %}
+      <img src="{{ image }}" alt="Playlist Cover" style="width: 100%; border-radius: 12px; margin-bottom: 20px;" />
+    {% endif %}
+
+    <p>Here's a playlist to match your mood: <strong>{{ playlist_name }}</strong></p>
+
+    <a href="{{ playlist_url }}" target="_blank">🎧 Listen on Spotify</a>
+    <br><br>
+    <a href="{% url 'home' %}">⬅ Go back</a>
+  </div>
+
+  <script>
+    const notes = ['🎵','🎶','🎧','🎷','🎸','🥁','🎹'];
+    const container = document.getElementById('notes-bg');
+
+    function spawnNote() {
+      const note = document.createElement('div');
+      note.classList.add('note');
+      note.innerText = notes[Math.floor(Math.random() * notes.length)];
+      note.style.left = Math.random() * 100 + 'vw';
+      note.style.animationDuration = (5 + Math.random() * 5) + 's';
+      container.appendChild(note);
+      setTimeout(() => note.remove(), 8000);
+    }
+
+    setInterval(spawnNote, 500);
+  </script>
+</body>
+</html>

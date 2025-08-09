@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moodify</title>
+    <link rel="stylesheet" href="{% static 'moodapp/css/style.css' %}" />
+  </head>
+  <body>
+    <div class="background-notes" id="notes-bg"></div>
+
+    <div class="container">
+      <h1>Moodify 🎵</h1>
+      <form method="post" action="/detect/">
+        {% csrf_token %}
+        <input type="text" name="sentence" placeholder="How are you feeling?" required />
+        <button type="submit" class="neon-button-wrapper"><span>Get Mood Playlist</span></button>
+
+
+      </form>
+      <a href="/spotify/login/">Login with Spotify</a>
+    </div>
+
+    <script>
+      const notes = ['🎵','🎶','🎧','🎷','🎸','🥁','🎹'];
+      const container = document.getElementById('notes-bg');
+
+      function spawnNote() {
+        const note = document.createElement('div');
+        note.classList.add('note');
+        note.innerText = notes[Math.floor(Math.random() * notes.length)];
+        note.style.left = Math.random() * 100 + 'vw';
+        note.style.animationDuration = (5 + Math.random() * 5) + 's';
+        container.appendChild(note);
+        setTimeout(() => note.remove(), 8000);
+      }
+
+      setInterval(spawnNote, 500);
+    </script>
+  </body>
+</html>
